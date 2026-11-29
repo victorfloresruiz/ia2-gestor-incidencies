@@ -13,6 +13,7 @@ function Fila(incidencia) {
       <td class="accions">
         <a href="#/incidencies/${escapar(incidencia.id)}">Consulta</a>
         <a href="#/incidencies/${escapar(incidencia.id)}/editar">Edita</a>
+        <button type="button" data-action="eliminar" data-id="${escapar(incidencia.id)}">Elimina</button>
       </td>
     </tr>`;
 }

@@ -8,6 +8,7 @@ import {
   obtenirIncidencia,
   crearIncidencia,
   actualitzarIncidencia,
+  eliminarIncidencia,
 } from './services/incidenciesService.js';
 import { llegirRuta, iniciarRouter } from './router.js';
 import { validarIncidencia } from './utils/validacio.js';
@@ -53,6 +54,17 @@ app.addEventListener('submit', (event) => {
     return;
   }
   location.hash = `#/incidencies/${desada.id}`;
+});
+
+app.addEventListener('click', (event) => {
+  const boto = event.target.closest('button[data-action="eliminar"]');
+  if (!boto) return;
+
+  const incidencia = obtenirIncidencia(boto.dataset.id);
+  if (incidencia && !confirm(`Vols eliminar la incidència "${incidencia.titol}"?`)) return;
+
+  eliminarIncidencia(boto.dataset.id);
+  mostrar();
 });
 
 iniciarRouter(mostrar);
