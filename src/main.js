@@ -14,11 +14,12 @@ import { llegirRuta, iniciarRouter } from './router.js';
 import { validarIncidencia } from './utils/validacio.js';
 
 const app = document.querySelector('#app');
+let filtre = 'tots';
 
 function vistaActual() {
   const ruta = llegirRuta(location.hash);
 
-  if (ruta.vista === 'llistat') return Llistat(llistarIncidencies());
+  if (ruta.vista === 'llistat') return Llistat(llistarIncidencies(), filtre);
   if (ruta.vista === 'nova') return Formulari();
   if (ruta.vista === 'no-trobada') return NoTrobat('Aquesta pàgina no existeix.');
 
@@ -65,6 +66,14 @@ app.addEventListener('click', (event) => {
 
   eliminarIncidencia(boto.dataset.id);
   mostrar();
+});
+
+app.addEventListener('change', (event) => {
+  if (!event.target.matches('select[data-action="filtrar"]')) return;
+
+  filtre = event.target.value;
+  mostrar();
+  app.querySelector('#filtre')?.focus();
 });
 
 iniciarRouter(mostrar);
