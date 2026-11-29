@@ -37,3 +37,7 @@ let incidencies = structuredClone(dadesInicials);
 export function llistarIncidencies() {
   return structuredClone(incidencies);
 }
+
+export function obtenirIncidencia(id) {
+  return llistarIncidencies().find((incidencia) => incidencia.id === id);
+}

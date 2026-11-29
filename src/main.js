@@ -1,25 +1,25 @@
 import './style.css';
 import { Llistat } from './components/Llistat.js';
-import { llistarIncidencies } from './services/incidenciesService.js';
+import { Detall } from './components/Detall.js';
+import { NoTrobat } from './components/NoTrobat.js';
+import { llistarIncidencies, obtenirIncidencia } from './services/incidenciesService.js';
 import { llegirRuta, iniciarRouter } from './router.js';
-import { escapar } from './utils/escapar.js';
 
 const app = document.querySelector('#app');
 
-function mostrar() {
+function vistaActual() {
   const ruta = llegirRuta(location.hash);
 
-  if (ruta.vista === 'llistat') {
-    app.innerHTML = Llistat(llistarIncidencies());
-  } else if (ruta.vista === 'detall') {
-    app.innerHTML = `
-      <h2>Detall de la incidència ${escapar(ruta.id)}</h2>
-      <p><a href="#/incidencies">Torna al llistat</a></p>`;
-  } else {
-    app.innerHTML = `
-      <h2>Pàgina no trobada</h2>
-      <p><a href="#/incidencies">Torna al llistat</a></p>`;
-  }
+  if (ruta.vista === 'llistat') return Llistat(llistarIncidencies());
+  if (ruta.vista === 'no-trobada') return NoTrobat('Aquesta pàgina no existeix.');
+
+  const incidencia = obtenirIncidencia(ruta.id);
+  if (!incidencia) return NoTrobat('Aquesta incidència no existeix.');
+  return Detall(incidencia);
+}
+
+function mostrar() {
+  app.innerHTML = vistaActual();
 }
 
 iniciarRouter(mostrar);

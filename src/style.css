@@ -78,3 +78,19 @@ td {
 .accions > * {
   margin-right: 0.5rem;
 }
+
+
+.targeta {
+  background: white;
+  border: 1px solid #dee2e6;
+  padding: 1rem;
+}
+
+.targeta dt {
+  font-weight: bold;
+}
+
+.targeta dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
