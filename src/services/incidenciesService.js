@@ -70,3 +70,13 @@ export function crearIncidencia(dades) {
   incidencies.push(nova);
   return structuredClone(nova);
 }
+
+
+export function actualitzarIncidencia(id, dades) {
+  const posicio = incidencies.findIndex((incidencia) => incidencia.id === id);
+  if (posicio === -1) return undefined;
+
+  // Es conserven l'ID i la data de creació
+  incidencies[posicio] = { ...incidencies[posicio], ...campsEditables(dades) };
+  return structuredClone(incidencies[posicio]);
+}

@@ -19,6 +19,7 @@ export function Detall(incidencia) {
       <dd>${escapar(incidencia.dataCreacio)}</dd>
     </dl>
     <p class="accions">
-      <a href="#/incidencies">Torna al llistat</a>
+        <a href="#/incidencies/${escapar(incidencia.id)}/editar">Edita</a>
+        <a href="#/incidencies">Torna al llistat</a>
     </p>`;
 }

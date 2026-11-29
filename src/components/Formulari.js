@@ -29,10 +29,13 @@ function Opcions(llista, seleccionat) {
     .join('');
 }
 
-export function Formulari({ valors = valorsInicials, errors = {} } = {}) {
+// Si rep un id, el formulari és d'edició
+export function Formulari({ id, valors = valorsInicials, errors = {} } = {}) {
+  const tornada = id ? `#/incidencies/${escapar(id)}` : '#/incidencies';
+
   return `
-    <h2>Nova incidència</h2>
-    <form class="targeta" data-action="desar" novalidate>
+    <h2>${id ? 'Edita la incidència' : 'Nova incidència'}</h2>
+    <form class="targeta" data-action="desar" data-id="${id ? escapar(id) : ''}" novalidate>
       ${Camp('titol', 'Títol', `<input ${atributs('titol', errors)} value="${escapar(valors.titol)}" />`, errors)}
       ${Camp('descripcio', 'Descripció', `<textarea ${atributs('descripcio', errors)} rows="4">\n${escapar(valors.descripcio)}</textarea>`, errors)}
       ${Camp('estat', 'Estat', `<select ${atributs('estat', errors)}>${Opcions(ESTATS, valors.estat)}</select>`, errors)}
@@ -40,7 +43,7 @@ export function Formulari({ valors = valorsInicials, errors = {} } = {}) {
       ${Camp('assignat', 'Assignat a', `<input ${atributs('assignat', errors)} value="${escapar(valors.assignat)}" />`, errors)}
       <p class="accions">
         <button type="submit">Desa</button>
-        <a href="#/incidencies">Cancel·la</a>
+        <a href="${tornada}">Cancel·la</a>
       </p>
     </form>`;
 }
