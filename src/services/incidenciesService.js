@@ -41,3 +41,32 @@ export function llistarIncidencies() {
 export function obtenirIncidencia(id) {
   return llistarIncidencies().find((incidencia) => incidencia.id === id);
 }
+
+
+function dataAvui() {
+  const avui = new Date();
+  const mes = String(avui.getMonth() + 1).padStart(2, '0');
+  const dia = String(avui.getDate()).padStart(2, '0');
+  return `${avui.getFullYear()}-${mes}-${dia}`;
+}
+
+// Només s'agafen els camps que es poden modificar
+function campsEditables(dades) {
+  return {
+    titol: dades.titol.trim(),
+    descripcio: dades.descripcio.trim(),
+    estat: dades.estat,
+    prioritat: dades.prioritat,
+    assignat: dades.assignat.trim(),
+  };
+}
+
+export function crearIncidencia(dades) {
+  const nova = {
+    id: crypto.randomUUID(),
+    ...campsEditables(dades),
+    dataCreacio: dataAvui(),
+  };
+  incidencies.push(nova);
+  return structuredClone(nova);
+}

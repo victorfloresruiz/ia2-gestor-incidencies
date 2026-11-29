@@ -94,3 +94,36 @@ td {
   margin: 0 0 0.75rem;
   overflow-wrap: anywhere;
 }
+
+
+.camp {
+  margin-bottom: 0.75rem;
+}
+
+.camp label {
+  display: block;
+  font-weight: bold;
+}
+
+.camp input,
+.camp textarea,
+.camp select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+[aria-invalid='true'] {
+  border: 2px solid #dc3545;
+}
+
+.error {
+  color: #b02a37;
+  margin: 0.25rem 0 0;
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}

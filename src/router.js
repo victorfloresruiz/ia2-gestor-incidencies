@@ -6,6 +6,7 @@ export function llegirRuta(hash) {
 
   if (seccio !== 'incidencies' || resta.length > 0) return { vista: 'no-trobada' };
   if (id === undefined) return { vista: 'llistat' };
+  if (id === 'nova') return { vista: 'nova' };
   return { vista: 'detall', id };
 }
 
