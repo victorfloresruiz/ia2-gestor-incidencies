@@ -59,3 +59,38 @@ td {
   padding: 1rem;
   border: 1px dashed #adb5bd;
 }
+
+
+.capcalera nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.capcalera a {
+  color: white;
+}
+
+.accions {
+  white-space: nowrap;
+}
+
+.accions > * {
+  margin-right: 0.5rem;
+}
+
+
+.targeta {
+  background: white;
+  border: 1px solid #dee2e6;
+  padding: 1rem;
+}
+
+.targeta dt {
+  font-weight: bold;
+}
+
+.targeta dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
