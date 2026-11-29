@@ -17,16 +17,28 @@ npm run preview
 
 | Comprovació | Resultat |
 |---|---|
-| Es mostren les dades de mostra | Pendent |
-| Amb la llista buida surt el missatge | Pendent |
-| Un títol amb `<b>etiquetes</b>` es mostra com a text | Pendent |
+| Es mostren les dades de mostra 
+| Amb la llista buida surt el missatge 
+| Un títol amb `<b>etiquetes</b>` es mostra com a text 
 
 
 ### E02 (v0.2.0)
 
 | Comprovació | Resultat |
 |---|---|
-| Llistat, detall i retorn | Pendent |
-| Botons Enrere i Endavant | Pendent |
-| URL directa a #/incidencies/inc-2 i recàrrega | Pendent |
-| ID inexistent i ruta inexistent mostren missatge i retorn | Pendent |
+| Llistat, detall i retorn 
+| Botons Enrere i Endavant 
+| URL directa a #/incidencies/inc-2 i recàrrega 
+| ID inexistent i ruta inexistent mostren missatge i retorn 
+
+
+### E03 (v0.3.0)
+
+| Comprovació | Resultat |
+|---|---|
+| Alta vàlida 
+| Camps buits o només amb espais: errors i valors conservats 
+| Edició: es conserven ID i data
+| Cancel·lar no modifica dades 
+| Canvi de fitxa i de mode alta/edició
+| Ús amb teclat 

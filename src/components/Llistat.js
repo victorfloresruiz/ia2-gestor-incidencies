@@ -12,6 +12,7 @@ function Fila(incidencia) {
       <td>${escapar(incidencia.dataCreacio)}</td>
       <td class="accions">
         <a href="#/incidencies/${escapar(incidencia.id)}">Consulta</a>
+        <a href="#/incidencies/${escapar(incidencia.id)}/editar">Edita</a>
       </td>
     </tr>`;
 }
