@@ -9,6 +9,7 @@ import {
   crearIncidencia,
   actualitzarIncidencia,
   eliminarIncidencia,
+  inicialitzar,
 } from './services/incidenciesService.js';
 import { llegirRuta, iniciarRouter } from './router.js';
 import { validarIncidencia } from './utils/validacio.js';
@@ -76,4 +77,5 @@ app.addEventListener('change', (event) => {
   app.querySelector('#filtre')?.focus();
 });
 
+inicialitzar();
 iniciarRouter(mostrar);
