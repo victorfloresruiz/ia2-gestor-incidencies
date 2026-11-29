@@ -42,3 +42,14 @@ npm run preview
 | Cancel·lar no modifica dades 
 | Canvi de fitxa i de mode alta/edició
 | Ús amb teclat 
+
+
+### E04 (v0.4.0)
+
+| Comprovació | Resultat |
+|---|---|
+| Eliminar i cancel·lar la confirmació 
+| Filtre per cada estat 
+| Editar una coincidència del filtre 
+| Eliminar-les totes 
+| Després de navegar, una acció només s'executa una vegada 
