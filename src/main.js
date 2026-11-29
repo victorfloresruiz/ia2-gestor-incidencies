@@ -9,12 +9,30 @@ import {
   crearIncidencia,
   actualitzarIncidencia,
   eliminarIncidencia,
+  inicialitzar,
+  ErrorEmmagatzematge,
 } from './services/incidenciesService.js';
 import { llegirRuta, iniciarRouter } from './router.js';
 import { validarIncidencia } from './utils/validacio.js';
 
 const app = document.querySelector('#app');
+const avis = document.querySelector('#avis');
 let filtre = 'tots';
+
+function mostrarAvis(missatge) {
+  avis.textContent = missatge;
+  avis.hidden = missatge === '';
+}
+
+// Executa una acció i informa si falla l'emmagatzematge
+function ambControlErrors(accio) {
+  try {
+    accio();
+  } catch (error) {
+    if (!(error instanceof ErrorEmmagatzematge)) throw error;
+    mostrarAvis(error.message);
+  }
+}
 
 function vistaActual() {
   const ruta = llegirRuta(location.hash);
@@ -30,7 +48,12 @@ function vistaActual() {
 }
 
 function mostrar() {
-  app.innerHTML = vistaActual();
+  mostrarAvis('');
+  // Si la lectura falla, no es deixa a la pantalla la vista anterior
+  app.innerHTML = '<p><a href="#/incidencies">Torna al llistat</a></p>';
+  ambControlErrors(() => {
+    app.innerHTML = vistaActual();
+  });
 }
 
 // Delegació: es registra una sola vegada sobre #app
@@ -49,23 +72,28 @@ app.addEventListener('submit', (event) => {
     return;
   }
 
-  const desada = id ? actualitzarIncidencia(id, valors) : crearIncidencia(valors);
-  if (!desada) {
-    app.innerHTML = NoTrobat('Aquesta incidència no existeix.');
-    return;
-  }
-  location.hash = `#/incidencies/${desada.id}`;
+  // Si el desament falla, el formulari es manté amb els valors escrits
+  ambControlErrors(() => {
+    const desada = id ? actualitzarIncidencia(id, valors) : crearIncidencia(valors);
+    if (!desada) {
+      app.innerHTML = NoTrobat('Aquesta incidència no existeix.');
+      return;
+    }
+    location.hash = `#/incidencies/${desada.id}`;
+  });
 });
 
 app.addEventListener('click', (event) => {
   const boto = event.target.closest('button[data-action="eliminar"]');
   if (!boto) return;
 
-  const incidencia = obtenirIncidencia(boto.dataset.id);
-  if (incidencia && !confirm(`Vols eliminar la incidència "${incidencia.titol}"?`)) return;
+  ambControlErrors(() => {
+    const incidencia = obtenirIncidencia(boto.dataset.id);
+    if (incidencia && !confirm(`Vols eliminar la incidència "${incidencia.titol}"?`)) return;
 
-  eliminarIncidencia(boto.dataset.id);
-  mostrar();
+    eliminarIncidencia(boto.dataset.id);
+    mostrar();
+  });
 });
 
 app.addEventListener('change', (event) => {
@@ -77,3 +105,4 @@ app.addEventListener('change', (event) => {
 });
 
 iniciarRouter(mostrar);
+ambControlErrors(inicialitzar);
