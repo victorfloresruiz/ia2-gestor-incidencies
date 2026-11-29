@@ -59,3 +59,22 @@ td {
   padding: 1rem;
   border: 1px dashed #adb5bd;
 }
+
+
+.capcalera nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.capcalera a {
+  color: white;
+}
+
+.accions {
+  white-space: nowrap;
+}
+
+.accions > * {
+  margin-right: 0.5rem;
+}

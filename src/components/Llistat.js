@@ -10,6 +10,9 @@ function Fila(incidencia) {
       <td>${Etiqueta('prioritat', incidencia.prioritat)}</td>
       <td>${escapar(incidencia.assignat)}</td>
       <td>${escapar(incidencia.dataCreacio)}</td>
+      <td class="accions">
+        <a href="#/incidencies/${escapar(incidencia.id)}">Consulta</a>
+      </td>
     </tr>`;
 }
 
@@ -32,6 +35,7 @@ export function Llistat(incidencies) {
             <th scope="col">Prioritat</th>
             <th scope="col">Assignat a</th>
             <th scope="col">Data</th>
+            <th scope="col">Accions</th>
           </tr>
         </thead>
         <tbody>${incidencies.map(Fila).join('')}</tbody>
