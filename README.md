@@ -53,3 +53,15 @@ npm run preview
 | Editar una coincidència del filtre 
 | Eliminar-les totes 
 | Després de navegar, una acció només s'executa una vegada 
+
+
+### E05 (v1.0.0)
+
+| Comprovació | Resultat |
+|---|---|
+| Les dades es conserven després de crear, editar i eliminar 
+| La llista buida es conserva en recarregar 
+| Recàrrega del detall i Enrere/Endavant 
+| JSON malmès: error i dades sense sobreescriure 
+| Error de lectura o escriptura: no s'anuncia cap desament 
+| npm run build i npm run preview 
