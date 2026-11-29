@@ -8,16 +8,18 @@ import {
   obtenirIncidencia,
   crearIncidencia,
   actualitzarIncidencia,
+  eliminarIncidencia,
 } from './services/incidenciesService.js';
 import { llegirRuta, iniciarRouter } from './router.js';
 import { validarIncidencia } from './utils/validacio.js';
 
 const app = document.querySelector('#app');
+let filtre = 'tots';
 
 function vistaActual() {
   const ruta = llegirRuta(location.hash);
 
-  if (ruta.vista === 'llistat') return Llistat(llistarIncidencies());
+  if (ruta.vista === 'llistat') return Llistat(llistarIncidencies(), filtre);
   if (ruta.vista === 'nova') return Formulari();
   if (ruta.vista === 'no-trobada') return NoTrobat('Aquesta pàgina no existeix.');
 
@@ -53,6 +55,25 @@ app.addEventListener('submit', (event) => {
     return;
   }
   location.hash = `#/incidencies/${desada.id}`;
+});
+
+app.addEventListener('click', (event) => {
+  const boto = event.target.closest('button[data-action="eliminar"]');
+  if (!boto) return;
+
+  const incidencia = obtenirIncidencia(boto.dataset.id);
+  if (incidencia && !confirm(`Vols eliminar la incidència "${incidencia.titol}"?`)) return;
+
+  eliminarIncidencia(boto.dataset.id);
+  mostrar();
+});
+
+app.addEventListener('change', (event) => {
+  if (!event.target.matches('select[data-action="filtrar"]')) return;
+
+  filtre = event.target.value;
+  mostrar();
+  app.querySelector('#filtre')?.focus();
 });
 
 iniciarRouter(mostrar);

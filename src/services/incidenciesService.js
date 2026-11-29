@@ -80,3 +80,7 @@ export function actualitzarIncidencia(id, dades) {
   incidencies[posicio] = { ...incidencies[posicio], ...campsEditables(dades) };
   return structuredClone(incidencies[posicio]);
 }
+
+export function eliminarIncidencia(id) {
+  incidencies = incidencies.filter((incidencia) => incidencia.id !== id);
+}

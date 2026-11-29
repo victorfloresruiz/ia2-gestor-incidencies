@@ -127,3 +127,14 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+
+.filtre {
+  margin-bottom: 1rem;
+}
+
+.filtre select {
+  margin-left: 0.5rem;
+  padding: 0.4rem;
+  font: inherit;
+}

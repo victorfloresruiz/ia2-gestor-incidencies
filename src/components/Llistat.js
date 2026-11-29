@@ -1,3 +1,4 @@
+import { ESTATS } from '../services/incidenciesService.js';
 import { escapar } from '../utils/escapar.js';
 import { Etiqueta } from './Etiqueta.js';
 
@@ -13,19 +14,25 @@ function Fila(incidencia) {
       <td class="accions">
         <a href="#/incidencies/${escapar(incidencia.id)}">Consulta</a>
         <a href="#/incidencies/${escapar(incidencia.id)}/editar">Edita</a>
+        <button type="button" data-action="eliminar" data-id="${escapar(incidencia.id)}">Elimina</button>
       </td>
     </tr>`;
 }
 
-export function Llistat(incidencies) {
-  if (incidencies.length === 0) {
-    return `
-      <h2>Llistat d'incidències</h2>
-      <p class="buit">No hi ha cap incidència.</p>`;
-  }
+function Filtre(filtre) {
+  const opcions = ['tots', ...ESTATS]
+    .map((estat) => `<option value="${estat}" ${estat === filtre ? 'selected' : ''}>${estat}</option>`)
+    .join('');
 
   return `
-    <h2>Llistat d'incidències</h2>
+    <div class="filtre">
+      <label for="filtre">Filtra per estat</label>
+      <select id="filtre" data-action="filtrar">${opcions}</select>
+    </div>`;
+}
+
+function Taula(incidencies) {
+  return `
     <div class="taula-contenidor">
       <table>
         <thead>
@@ -42,4 +49,20 @@ export function Llistat(incidencies) {
         <tbody>${incidencies.map(Fila).join('')}</tbody>
       </table>
     </div>`;
+}
+
+export function Llistat(incidencies, filtre = 'tots') {
+  const resultats = incidencies.filter((incidencia) => filtre === 'tots' || incidencia.estat === filtre);
+
+  let contingut = Taula(resultats);
+  if (incidencies.length === 0) {
+    contingut = '<p class="buit">No hi ha cap incidència.</p>';
+  } else if (resultats.length === 0) {
+    contingut = '<p class="buit">Cap incidència coincideix amb el filtre.</p>';
+  }
+
+  return `
+    <h2>Llistat d'incidències</h2>
+    ${Filtre(filtre)}
+    ${contingut}`;
 }
